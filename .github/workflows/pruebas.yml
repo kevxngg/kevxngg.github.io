@@ -26,5 +26,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Las páginas se generan con scripts/build.mjs: los textos de todos los idiomas deben cuadrar
+      # y el HTML publicado tiene que estar al día con la plantilla.
+      - run: node scripts/check-i18n.mjs
+      - run: node scripts/build.mjs && git diff --exit-code -- index.html '*/index.html'
       # Los ejecutores de GitHub ya traen Google Chrome; playwright-core lo usa con channel "chrome"
       - run: npm test
