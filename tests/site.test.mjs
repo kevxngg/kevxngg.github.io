@@ -77,7 +77,7 @@ for (const lang of LANGS) {
     assert.equal(m.dir, lang === "ar" ? "rtl" : "ltr");
     assert.equal(m.canonical, `https://kevxngg.github.io${pagePath(lang)}`);
     assert.equal(m.hreflang.length, 12);
-    assert.match(m.og, /\/assets\/og\.jpg$/);
+    assert.match(m.og, /\/assets\/og\.jpg(\?v=\d+)?$/);
     assert.equal(m.ld, "Person");
     assert.equal(m.h1, 1);
     assert.equal(m.nav, 5);

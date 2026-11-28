@@ -56,7 +56,7 @@ function page(t, all) {
   const ogAlt = LANGS.filter((l) => l !== t.lang).map((l) => `<meta property="og:locale:alternate" content="${all[l].locale}">`).join("\n");
   const ld = {
     "@context": "https://schema.org", "@type": "Person", name: "Kevin Hernández", alternateName: "kevxngg",
-    url: url(t.lang), image: `${SITE}/assets/og.jpg`, jobTitle: t.hero.role, description: t.meta.description,
+    url: url(t.lang), image: `${SITE}/assets/og.jpg?v=2`, jobTitle: t.hero.role, description: t.meta.description,
     worksFor: { "@type": "Organization", name: "Motorflash Solutions" },
     address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" },
     knowsAbout: ["Generative AI", "AI agents", "Process automation", "PHP", "JavaScript", "MySQL", "REST APIs", "C#", ".NET", "Kotlin", "CI/CD", "IT support", "Cybersecurity"],
@@ -147,7 +147,7 @@ ${t.lang === "en" ? `(function () {
 <meta property="og:description" content="${esc(t.meta.description)}">
 <meta property="og:url" content="${url(t.lang)}">
 <meta property="og:site_name" content="Kevin Hernández">
-<meta property="og:image" content="${SITE}/assets/og.jpg">
+<meta property="og:image" content="${SITE}/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(t.meta.title)}">
@@ -159,7 +159,7 @@ ${ogAlt}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(t.meta.title)}">
 <meta name="twitter:description" content="${esc(t.meta.description)}">
-<meta name="twitter:image" content="${SITE}/assets/og.jpg">
+<meta name="twitter:image" content="${SITE}/assets/og.jpg?v=2">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
