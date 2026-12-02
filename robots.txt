@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kevxngg.github.io/sitemap.xml
-Sitemap: https://kevxngg.github.io/monitor-root/sitemap.xml
