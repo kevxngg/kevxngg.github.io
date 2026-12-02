@@ -4,24 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ERROR 404</title>
+<title>404 Not Found</title>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: block; src: url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); }
 :root { --bg: #F3F2EE; --ink: #0B0B0C; --sub: #5D5D58; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0A0A0B; --ink: #F2F1EC; --sub: #A2A19B; } }
 html, body { margin: 0; min-height: 100%; }
-body { background: var(--bg); color: var(--ink); font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }
+body { background: var(--bg); color: var(--ink); font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans JP", "Noto Sans KR", sans-serif; }
 /* Centrado en horizontal, en la parte de arriba */
-main { box-sizing: border-box; padding: clamp(72px, 16vh, 160px) 20px 40px; text-align: center; }
-h1 { margin: 0; font-size: clamp(64px, 13vw, 180px); line-height: .9; font-weight: 800; letter-spacing: -.05em; }
-p { margin: clamp(20px, 3vw, 36px) 0 0; color: var(--sub); font-size: clamp(18px, 2.2vw, 26px); font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+main { box-sizing: border-box; padding: clamp(64px, 14vh, 140px) 20px 40px; text-align: center; }
+h1 { margin: 0; font-size: clamp(72px, 12vw, 150px); line-height: .9; font-weight: 800; letter-spacing: -.05em; }
+h2 { margin: clamp(18px, 2.4vw, 28px) 0 0; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+p { margin: clamp(14px, 1.8vw, 22px) 0 0; color: var(--sub); font-size: clamp(16px, 1.7vw, 20px); font-weight: 450; text-wrap: balance; }
 </style>
 </head>
 <body>
 <main>
-<h1>ERROR 404</h1>
-<p>Todo funciona, pero nada conecta</p>
+<h1>404</h1>
+<h2 lang="en">Not Found</h2>
+<p id="frase">Todo funciona, pero nada conecta</p>
 </main>
+<script>
+// La frase sale en el idioma del navegador; si no está en la lista, en inglés
+(function () {
+  var T = {
+    es: "Todo funciona, pero nada conecta",
+    en: "Everything works, but nothing connects",
+    fr: "Tout fonctionne, mais rien ne se connecte",
+    pt: "Tudo funciona, mas nada se conecta",
+    de: "Alles funktioniert, aber nichts verbindet sich",
+    it: "Tutto funziona, ma niente si collega",
+    ru: "Всё работает, но ничего не соединяется",
+    ar: "كل شيء يعمل، لكن لا شيء يتصل",
+    zh: "一切正常，却什么都连不上",
+    ja: "すべて動いているのに、何もつながらない",
+    ko: "모든 것이 작동하지만, 아무것도 연결되지 않는다"
+  };
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  var lang = "en";
+  for (var i = 0; i < prefs.length; i++) { var l = String(prefs[i]).toLowerCase().split("-")[0]; if (T[l]) { lang = l; break; } }
+  var p = document.getElementById("frase");
+  p.textContent = T[lang];
+  p.lang = lang;
+  p.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = lang;
+})();
+</script>
 </body>
 </html>
